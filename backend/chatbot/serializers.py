@@ -1,11 +1,15 @@
-from rest_framework import serializers
-from .models import ChatSession,ChatMessage
 
-class ChatMessageSerializer(serializers.Serializer):
+from rest_framework import serializers
+from .models import ChatSession, ChatMessage
+
+
+class ChatMessageSerializer(serializers.ModelSerializer):
+
+    # API field "sources" maps to model field "source"
+    sources = serializers.JSONField(source="source", read_only=True)
 
     class Meta:
         model = ChatMessage
-        fields = __all__
         fields = [
             "id",
             "role",
@@ -14,9 +18,10 @@ class ChatMessageSerializer(serializers.Serializer):
             "created_at",
         ]
 
-class ChatSessionSerializer(serializers.Serializer):
 
-    messages = ChatMessageSerializer(many=True,read_only=True)
+class ChatSessionSerializer(serializers.ModelSerializer):
+
+    messages = ChatMessageSerializer(many=True, read_only=True)
 
     class Meta:
         model = ChatSession
